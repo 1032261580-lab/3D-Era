@@ -1,0 +1,8 @@
+{
+  "name": "3D ERA — Architectural Visualization & Spatial Design",
+  "description": "Minimalist interactive portfolio and spatial 3D architectural showcase for 3D ERA, featuring high-resolution 3D renderings and real-time Three.js massing studies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
