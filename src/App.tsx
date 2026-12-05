@@ -68,7 +68,15 @@ export default function App() {
 
         <main>
           <HeroSection
-            featuredProjects={[PROJECTS[0], PROJECTS[4], PROJECTS[2], PROJECTS[3]]}
+            featuredProjects={[
+              PROJECTS[0],
+              PROJECTS[4],
+              PROJECTS[2],
+              PROJECTS[3],
+              PROJECTS[1],
+              PROJECTS[5],
+            ]}
+            paused={Boolean(selectedProject) || commissionOpen}
             onSelectProject={(project) => setSelectedProjectId(project.id)}
           />
 
