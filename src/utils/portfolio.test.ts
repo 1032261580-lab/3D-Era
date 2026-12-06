@@ -17,7 +17,7 @@ test('filterProjects filters by category and search query accurately', () => {
   assert.equal(hospitality[0].id, 'taj-coastal-skybridge');
 
   const mumbai = filterProjects(PROJECTS, 'All', 'mumbai');
-  assert.equal(mumbai.length, 6);
+  assert.equal(mumbai.length, PROJECTS.length);
 
   const empty = filterProjects(PROJECTS, 'Residential', 'nonexistent-material');
   assert.equal(empty.length, 0);

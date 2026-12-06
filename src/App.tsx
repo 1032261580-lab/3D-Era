@@ -1,11 +1,13 @@
+import Lenis from 'lenis';
 import { MotionConfig } from 'motion/react';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArchitecturalDivider } from './components/ArchitecturalDivider';
 import { CommissionModal, type SubmittedInquiry } from './components/CommissionModal';
-import { FeaturedShowcase } from './components/FeaturedShowcase';
 import { FooterSection } from './components/FooterSection';
 import { HeroSection } from './components/HeroSection';
 import { InteriorSection } from './components/InteriorSection';
+import { IntroLoader } from './components/IntroLoader';
+import { MenuOverlay } from './components/MenuOverlay';
 import { Navbar } from './components/Navbar';
 import { PortfolioGrid } from './components/PortfolioGrid';
 import { PracticeSection } from './components/PracticeSection';
@@ -20,10 +22,72 @@ import { cycleProjectIndex } from './utils/portfolio';
 const ALL_LIGHTBOX_PROJECTS: ArchitecturalProject[] = [...PROJECTS, ...INTERIOR_PROJECTS];
 
 export default function App() {
+  const [loaderReady, setLoaderReady] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [commissionOpen, setCommissionOpen] = useState(false);
   const [commissionTypology, setCommissionTypology] = useState('');
   const [submittedInquiries, setSubmittedInquiries] = useState<SubmittedInquiry[]>([]);
+  const lenisRef = useRef<Lenis | null>(null);
+
+  const isScrollLocked =
+    !loaderReady || menuOpen || commissionOpen || Boolean(selectedProjectId);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const lenis = new Lenis({ smoothWheel: true });
+    lenisRef.current = lenis;
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = window.requestAnimationFrame(raf);
+    };
+    rafId = window.requestAnimationFrame(raf);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    const htmlEl = document.documentElement;
+    if (isScrollLocked) {
+      lenisRef.current?.stop();
+      htmlEl.style.overflow = 'hidden';
+    } else {
+      lenisRef.current?.start();
+      htmlEl.style.removeProperty('overflow');
+    }
+
+    return () => {
+      htmlEl.style.removeProperty('overflow');
+    };
+  }, [isScrollLocked]);
+
+  const handleNavigateSection = useCallback((href: string) => {
+    const scrollExec = () => {
+      if (href === '#top' || href === '#') {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+      const target = document.querySelector<HTMLElement>(href);
+      if (!target) return;
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, { offset: -64 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+
+    window.setTimeout(scrollExec, 40);
+  }, []);
 
   const selectedIndex = selectedProjectId
     ? ALL_LIGHTBOX_PROJECTS.findIndex((p) => p.id === selectedProjectId)
@@ -64,20 +128,20 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#0B0B0D] text-[#F4F0E8]">
-        <Navbar onOpenCommission={handleOpenGeneralCommission} />
+        <IntroLoader onReady={() => setLoaderReady(true)} />
 
-        <main>
+        <Navbar
+          onOpenCommission={handleOpenGeneralCommission}
+          onOpenMenu={() => setMenuOpen(true)}
+          onNavigateSection={handleNavigateSection}
+        />
+
+        <main className="w-full overflow-x-clip">
           <HeroSection
-            featuredProjects={[
-              PROJECTS[0],
-              PROJECTS[4],
-              PROJECTS[2],
-              PROJECTS[3],
-              PROJECTS[1],
-              PROJECTS[5],
-            ]}
-            paused={Boolean(selectedProject) || commissionOpen}
+            featuredProjects={[PROJECTS[0]]}
+            ready={loaderReady}
             onSelectProject={(project) => setSelectedProjectId(project.id)}
+            onNavigateSection={handleNavigateSection}
           />
 
           <ArchitecturalDivider backgroundColor="#0B0B0D" />
@@ -97,22 +161,21 @@ export default function App() {
 
           <ArchitecturalDivider backgroundColor="#0B0B0D" />
 
-          <FeaturedShowcase
-            projects={[PROJECTS[0], PROJECTS[4], PROJECTS[2], PROJECTS[5]]}
-            onInspectProject={(project) => setSelectedProjectId(project.id)}
-            onInquireSimilar={handleCommissionSimilar}
-          />
-
-          <ArchitecturalDivider backgroundColor="#131317" />
-
           <PracticeSection onOpenCommission={handleOpenGeneralCommission} />
 
-          <ArchitecturalDivider backgroundColor="#0B0B0D" />
+          <ArchitecturalDivider backgroundColor="#131317" />
         </main>
 
         <FooterSection
           submittedInquiries={submittedInquiries}
           onSubmitSuccess={handleCommissionSuccess}
+        />
+
+        <MenuOverlay
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          onOpenCommission={handleOpenGeneralCommission}
+          onNavigateSection={handleNavigateSection}
         />
 
         <ProjectLightbox

@@ -1,5 +1,5 @@
-import { Check, Instagram, MessageCircle, X } from 'lucide-react';
-import { useEffect, useState, type FormEvent } from 'react';
+import { Check, Instagram, MessageCircle, Phone, X } from 'lucide-react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { STUDIO_DESIGNER } from '../data/projects';
 import { INQUIRY_TYPOLOGIES, validateInquiryForm, type InquiryFormInput } from '../utils/portfolio';
 
@@ -32,10 +32,15 @@ export function CommissionModal({
   const [form, setForm] = useState<InquiryFormInput>(INITIAL_FORM);
   const [errors, setErrors] = useState<Partial<Record<keyof InquiryFormInput, string>>>({});
   const [submittedRecord, setSubmittedRecord] = useState<SubmittedInquiry | null>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (open && defaultTypology) {
       setForm((prev) => ({ ...prev, typology: defaultTypology }));
+    }
+    if (open) {
+      const timer = window.setTimeout(() => nameInputRef.current?.focus(), 120);
+      return () => window.clearTimeout(timer);
     }
   }, [open, defaultTypology]);
 
@@ -100,14 +105,25 @@ export function CommissionModal({
             type="button"
             onClick={handleClose}
             aria-label="Close commission form"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#F4F0E8]/15 text-[#B4ADA2] hover:border-[#C8A474] hover:bg-[#1E1E25] hover:text-[#F4F0E8]"
+            className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#F4F0E8]/15 text-[#B4ADA2] transition-colors duration-200 hover:border-[#C8A474] hover:bg-[#1E1E25] hover:text-[#F4F0E8]"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
+            <X
+              className="h-4 w-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] md:group-hover:rotate-90"
+              aria-hidden="true"
+            />
           </button>
         </div>
 
-        {/* Direct WhatsApp & Instagram Redirect Bar */}
+        {/* Direct Phone, WhatsApp & Instagram Redirect Bar */}
         <div className="mt-4 flex flex-wrap items-center gap-3 border-y border-[#F4F0E8]/10 py-3 text-xs">
+          <a
+            href={STUDIO_DESIGNER.phoneUrl}
+            className="inline-flex items-center gap-1.5 font-medium text-[#F4F0E8] hover:text-[#D2AF7F]"
+          >
+            <Phone className="h-3.5 w-3.5 text-[#D2AF7F]" aria-hidden="true" />
+            Call {STUDIO_DESIGNER.phoneNumber}
+          </a>
+          <span className="text-[#8E877D]" aria-hidden="true">·</span>
           <a
             href={STUDIO_DESIGNER.whatsappUrl}
             target="_blank"
@@ -153,11 +169,12 @@ export function CommissionModal({
                 Name or Architectural Practice
               </label>
               <input
+                ref={nameInputRef}
                 id="modal-inquiry-name"
                 type="text"
                 value={form.name}
                 onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                placeholder="e.g. Studio Mehta"
+                placeholder="Your name or architectural studio"
                 className="mt-1.5 w-full rounded-lg border border-[#F4F0E8]/15 bg-[#0B0B0D] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder:text-[#7F7970] focus:border-[#C8A474] focus:bg-[#111115] focus:outline-none"
               />
               {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}

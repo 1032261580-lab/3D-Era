@@ -69,6 +69,8 @@ export const STUDIO_DESIGNER = {
   location: 'Mumbai, India',
   bio: 'Headquartered in Mumbai, India, Teena Suthar leads 3dera across architectural 3D visualization, exterior tower modeling, and interior spatial design—bridging structural engineering with photorealistic 8K imagery.',
   email: 'studio@3dera.in',
+  phoneNumber: '8999776433',
+  phoneUrl: 'tel:+918999776433',
   whatsappNumber: '7045528968',
   whatsappUrl: 'https://wa.me/917045528968',
   instagramHandle: '3d.era.team',
@@ -104,10 +106,8 @@ export const STUDIO_TEAM: StudioTeamMember[] = [
 ];
 
 export const HERO_METRICS = [
-  { value: '48+', label: 'Built & Conceptual Works' },
-  { value: '1.2M m²', label: 'Modeled Architectural Geometry' },
-  { value: '14', label: 'International Design Honors' },
-  { value: '8K', label: 'Ray-Traced Material Precision' },
+  { value: '1,000+', label: 'Delivered Projects' },
+  { value: '100+', label: 'Projects Running' },
 ] as const;
 
 export const PROJECTS: ArchitecturalProject[] = [
@@ -132,7 +132,7 @@ export const PROJECTS: ArchitecturalProject[] = [
       'Positioned along an active coastal boulevard overlooking the sea, the composition pairs a deeply recessed louvered suite tower with a sheer glazed waterfront block linked at roof level by a long-span structural skybridge. Below, a double-height V-column porte-cochère and domed glass conservatory welcome guests off the landscaped palm berm.',
     imageUrl: '/assets/aistudio/Taj_Evening_copy.JPG_345a4973.jpeg',
     fallbackGradient: 'from-[#ede9e0] via-[#e2ddd2] to-[#d6d0c3]',
-    gridSpan: 'featured',
+    gridSpan: 'standard',
   },
   {
     id: 'apex-boulevard-tower',
@@ -182,76 +182,6 @@ export const PROJECTS: ArchitecturalProject[] = [
     fallbackGradient: 'from-[#edeae2] via-[#e3ded3] to-[#d5cfc3]',
     gridSpan: 'standard',
   },
-  {
-    id: 'punit-nagar-residences',
-    title: 'Punit Nagar Residences',
-    subtitle: 'Three high-rise residential towers anchored by a sculpted retail plinth',
-    category: 'Residential',
-    location: 'Mumbai, India',
-    year: 2026,
-    areaSqm: 46200,
-    client: 'Veena Developers',
-    buildStatus: 'Under Construction',
-    scopeDelivered: 'Full Three-Tower 3D Massing, Facade Fin Geometry & Highway Elevation Stills',
-    structuralSystem: 'Reinforced concrete shear-wall high-rise cores above a multi-tier commercial podium',
-    materials: ['Architectural Concrete Fins', 'Anodized Pod Cladding', 'Low-Iron Retail Glass', 'Podium Terrace Greens'],
-    coordinates: '19.2183° N, 72.8479° E',
-    renderEngine: 'V-Ray 7 · Daylight & Golden Sky Rig',
-    summary:
-      'Three rhythmic vertical towers rise behind a unified commercial podium, balancing high-density living with lush elevated terrace gardens.',
-    architecturalNarrative:
-      'Engineered to create a clear landmark along the western corridor, Punit Nagar organizes three slender residential shafts behind a rounded metallic retail podium. Deep vertical sun-shading fins articulate every elevation while the rooftop deck transforms the commercial roof plane into an elevated palm garden for residents.',
-    imageUrl: '/assets/aistudio/View_Punit_Nagar_08.jpg_39181be5.jpeg',
-    fallbackGradient: 'from-[#ece8df] via-[#e2ddd1] to-[#d5cfc2]',
-    gridSpan: 'featured',
-  },
-  {
-    id: 'veena-twin-residences',
-    title: 'Veena Twin Residences',
-    subtitle: 'Twin high-rise towers with glazed crown pavilions above a fluted copper podium',
-    category: 'Residential',
-    location: 'Mumbai, India',
-    year: 2026,
-    areaSqm: 39600,
-    client: 'Veena Developers · Boulevard Wing',
-    buildStatus: 'Under Construction',
-    scopeDelivered: 'Twin-Tower 3D Massing, Fluted Bronze Podium Cladding & Double-Height Retail Visuals',
-    structuralSystem: 'Dual shear-wall residential shafts anchored into a cantilevered bronze-louver retail plinth',
-    materials: ['Fluted Copper Louvers', 'Curved Sky-Crown Glazing', 'Charcoal Facade Fins', 'Double-Height Retail Glass'],
-    coordinates: '19.1422° N, 72.8391° E',
-    renderEngine: 'Corona 12 · Golden-Hour Boulevard Rig',
-    summary:
-      'Identical rhythmic residential towers capped by rounded glass sky lounges rise above a landscaped podium deck and glowing retail arcade.',
-    architecturalNarrative:
-      'Framing an arterial intersection, Veena Twin Residences elevates resident gardens atop a monumental bronze-ribbed commercial block wrapped in transparent double-height storefronts. At the summit of each tower, stepped curved glass sky-clubs illuminate the twilight horizon.',
-    imageUrl: '/assets/aistudio/Road_Side_View_Op_01.jpg_30de7c8d.jpeg',
-    imagePosition: 'object-[center_35%]',
-    fallbackGradient: 'from-[#ede9e0] via-[#e3ddd2] to-[#d6d0c3]',
-    gridSpan: 'standard',
-  },
-  {
-    id: 'veena-commercial-podium',
-    title: 'Veena Commercial Podium',
-    subtitle: 'Sculpted anodized facade pods and double-height flagship retail arcade',
-    category: 'Commercial',
-    location: 'Mumbai, India',
-    year: 2025,
-    areaSqm: 12900,
-    client: 'Veena Developers · Retail Division',
-    buildStatus: 'Completed',
-    scopeDelivered: 'Street-Level Facade Pod Modeling, Interior Boutique Merchandising & Dusk Lighting',
-    structuralSystem: 'Composite steel curtain-wall frame with modular pre-finished aluminum facade pods',
-    materials: ['Brushed Silver Facade Pods', 'Dark Anodized Louvers', 'Full-Height Retail Glass', 'Rooftop Landscape Terrace'],
-    coordinates: '19.2215° N, 72.8511° E',
-    renderEngine: 'V-Ray 7 · Architectural Streetscape Rig',
-    summary:
-      'Close-range architectural study of rhythmic rounded-corner glazing pods, vertical louver contrast, and welcoming ground-floor boutique vitrines.',
-    architecturalNarrative:
-      'Focused on pedestrian scale and retail brand visibility, the commercial podium separates its street elevation into two complementary rhythms: matte charcoal vertical louver bays and curved silver-framed glass pods wrapping the boulevard corner. Double-height vitrines glow warmly across landscaped hedges into the evening.',
-    imageUrl: '/assets/aistudio/Shopping_Close_Up_05.jpg_0502b1f7.jpeg',
-    fallbackGradient: 'from-[#ebe7de] via-[#e0dbd0] to-[#d3cdc0]',
-    gridSpan: 'featured',
-  },
 ];
 
 export const INTERIOR_PROJECTS: ArchitecturalProject[] = [
@@ -288,7 +218,7 @@ export const INTERIOR_PROJECTS: ArchitecturalProject[] = [
     location: 'Mumbai, India',
     year: 2026,
     areaSqm: 780,
-    client: 'Punit Nagar Resident Club',
+    client: 'Grand Resident Club',
     buildStatus: 'Under Construction',
     scopeDelivered: 'Event Hall Spatial Visualization, Concentric Cove Geometry & Satin Table Dressing',
     structuralSystem: 'Long-span acoustic coffered ceiling supporting four suspended elliptical luminaire rings',
@@ -422,99 +352,5 @@ export const INTERIOR_PROJECTS: ArchitecturalProject[] = [
     imageUrl: '/assets/aistudio/Tolder_Room_A.jpg_b2b02931.jpeg',
     fallbackGradient: 'from-[#ede9e0] via-[#e2ddd2] to-[#d6d0c3]',
     gridSpan: 'featured',
-  },
-];
-
-export const DESIGNER_ARCHIVE: DesignerWorkRecord[] = [
-  {
-    year: 2026,
-    project: 'Taj Coastal Promenade',
-    location: 'Mumbai, India',
-    typology: 'Hospitality',
-    scope: 'Coastal Skybridge Architecture, Dome Atrium & Sunset Promenade Visuals',
-    status: 'Under Construction',
-  },
-  {
-    year: 2026,
-    project: 'Siddharth Coastal Tower',
-    location: 'Mumbai, India',
-    typology: 'Residential',
-    scope: 'Oceanfront Wave-Slab Tower, Travertine Plinth & Sea-Wall Horizon Render',
-    status: 'Competition Winner',
-  },
-  {
-    year: 2026,
-    project: 'Veena Twin Residences',
-    location: 'Mumbai, India',
-    typology: 'Residential',
-    scope: 'Dual Glazed-Crown Towers, Fluted Copper Podium & Boulevard Approach',
-    status: 'Under Construction',
-  },
-  {
-    year: 2026,
-    project: 'Punit Nagar Residences',
-    location: 'Mumbai, India',
-    typology: 'Residential',
-    scope: 'Three-Tower High-Rise 3D Massing & Elevated Podium Garden Series',
-    status: 'Under Construction',
-  },
-  {
-    year: 2025,
-    project: 'Apex Boulevard Tower',
-    location: 'Mumbai, India',
-    typology: 'Mixed-Use',
-    scope: 'Worm’s-Eye Twilight Modeling, Sinuous Balcony Soffits & Retail Bays',
-    status: 'Built',
-  },
-  {
-    year: 2025,
-    project: 'Veena Commercial Podium',
-    location: 'Mumbai, India',
-    typology: 'Commercial',
-    scope: 'Anodized Pod Curtain Wall, Boutique Vitrines & Streetscape Lighting',
-    status: 'Built',
-  },
-];
-
-export const PRACTICE_PILLARS: PracticePillar[] = [
-  {
-    index: '01.',
-    title: 'Architectural Massing & BIM',
-    description:
-      'Every commission starts from verified structural drawings, tower elevations, and podium junctions so unbuilt geometry reads with true tectonic weight.',
-    deliverable: 'Detail-Accurate 3D Geometry',
-  },
-  {
-    index: '02.',
-    title: 'Physically Based Materials & Light',
-    description:
-      'Custom shaders calibrate anodized facade pods, reflective coastal curtain walls, cedar balcony soffits, and real dusk solar azimuths.',
-    deliverable: 'Spectral Material & Lighting Dossiers',
-  },
-  {
-    index: '03.',
-    title: '8K Archival Renderings',
-    description:
-      'From municipal approvals to developer launch galleries, we compose architectural imagery with editorial restraint and photorealistic precision.',
-    deliverable: '8K Brochure & Monograph Stills',
-  },
-];
-
-export const TESTIMONIALS: ClientTestimonial[] = [
-  {
-    quote:
-      '3dera translated our three-tower Punit Nagar massing and curved retail podium pods into daylight and twilight views that aligned engineering, leasing, and buyers immediately.',
-    author: 'Nikhil Sanghvi',
-    role: 'Head of Design & Engineering',
-    organization: 'Veena Developers, Mumbai',
-    outcome: 'Full podium retail pre-leasing sign-off',
-  },
-  {
-    quote:
-      'Their coastal skybridge sunset visualization captured the exact scale of our glazed waterfront wing and seafront promenade—winning unanimous stakeholder approval in a single presentation.',
-    author: 'Ananya Deshmukh',
-    role: 'Principal Development Architect',
-    organization: 'Coastal Hospitality Consortium',
-    outcome: 'Approved on first waterfront board review',
   },
 ];

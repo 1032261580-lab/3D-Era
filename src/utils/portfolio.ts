@@ -19,10 +19,9 @@ export interface InquiryValidationResult {
   errors: Partial<Record<keyof InquiryFormInput, string>>;
 }
 
-export const PORTFOLIO_CATEGORIES: Array<'All' | Exclude<ProjectCategory, 'Interior'>> = [
+export const PORTFOLIO_CATEGORIES: Array<'All' | Exclude<ProjectCategory, 'Interior' | 'Commercial'>> = [
   'All',
   'Residential',
-  'Commercial',
   'Hospitality',
   'Mixed-Use',
 ];

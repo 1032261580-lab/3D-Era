@@ -1,8 +1,9 @@
-import { ArrowUpRight, LayoutGrid, List, Search } from 'lucide-react';
+import { ArrowUpRight, Search } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useState } from 'react';
 import type { ArchitecturalProject, ProjectCategory } from '../data/projects';
-import { PORTFOLIO_CATEGORIES, filterProjects, formatArea } from '../utils/portfolio';
+import { PORTFOLIO_CATEGORIES, filterProjects } from '../utils/portfolio';
+import { StackedLines } from './MotionPrimitives';
 
 interface PortfolioGridProps {
   projects: ArchitecturalProject[];
@@ -11,10 +12,9 @@ interface PortfolioGridProps {
 
 export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<
-    'All' | Exclude<ProjectCategory, 'Interior'>
+    'All' | Exclude<ProjectCategory, 'Interior' | 'Commercial'>
   >('All');
   const [searchQuery, setSearchQuery] = useState('');
-  const [viewMode, setViewMode] = useState<'bento' | 'index'>('bento');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const visibleProjects = filterProjects(projects, selectedCategory, searchQuery);
@@ -27,7 +27,7 @@ export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
   return (
     <section
       id="projects"
-      aria-label="Selected Architectural Renderings"
+      aria-label="Selected Exterior Renderings"
       className="bg-[#131317] py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
@@ -35,10 +35,13 @@ export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
         <div className="flex flex-col justify-between gap-8 border-b border-[#F4F0E8]/10 pb-8 lg:flex-row lg:items-end">
           <div>
             <p className="text-xs tracking-[0.08em] text-[#D2AF7F]">
-              Selected Works · 2024–2026
+              Exterior · 2024–2026
             </p>
             <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4F0E8] sm:text-4xl [text-wrap:balance]">
-              Architectural monographs &amp; 3D visualizations
+              <StackedLines
+                inView
+                lines={['Exterior architecture &', '3D visualizations']}
+              />
             </h2>
           </div>
 
@@ -53,42 +56,10 @@ export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Filter projects by title, location, or material"
-                placeholder="Search title, city, material..."
+                aria-label="Filter projects by name"
+                placeholder="Search project name..."
                 className="w-60 rounded-lg border border-[#F4F0E8]/15 bg-[#0B0B0D] py-2 pr-3 pl-9 text-xs text-[#F4F0E8] placeholder:text-[#7F7970] focus:border-[#C8A474] focus:outline-none"
               />
-            </div>
-
-            {/* View Toggle */}
-            <div className="flex items-center rounded-lg border border-[#F4F0E8]/12 bg-[#0B0B0D] p-1">
-              <button
-                type="button"
-                onClick={() => setViewMode('bento')}
-                aria-label="Bento gallery view"
-                aria-pressed={viewMode === 'bento'}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
-                  viewMode === 'bento'
-                    ? 'bg-[#1F1F26] text-[#F4F0E8]'
-                    : 'text-[#8E877D] hover:text-[#F4F0E8]'
-                }`}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-                Gallery
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('index')}
-                aria-label="Architectural index list view"
-                aria-pressed={viewMode === 'index'}
-                className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors duration-200 whitespace-nowrap shrink-0 ${
-                  viewMode === 'index'
-                    ? 'bg-[#1F1F26] text-[#F4F0E8]'
-                    : 'text-[#8E877D] hover:text-[#F4F0E8]'
-                }`}
-              >
-                <List className="h-3.5 w-3.5" aria-hidden="true" />
-                Index
-              </button>
             </div>
           </div>
         </div>
@@ -119,7 +90,7 @@ export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
           </div>
 
           <p className="font-mono text-xs text-[#9C958B] tabular-nums" data-testid="project-count">
-            Showing {visibleProjects.length} of {projects.length} commissions
+            Showing {visibleProjects.length} of {projects.length} exterior projects
           </p>
         </div>
 
@@ -140,7 +111,7 @@ export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
               Reset Filters
             </button>
           </div>
-        ) : viewMode === 'bento' ? (
+        ) : (
           /* Media-first Large Architectural Gallery */
           <div className="mt-10 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
             {visibleProjects.map((project, index) => {
@@ -168,8 +139,8 @@ export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
                     className="flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-[#D2AF7F]"
                   >
                     <div
-                      className={`relative w-full overflow-hidden bg-[#0D0D10] ${
-                        isFeatured ? 'aspect-[16/9]' : 'aspect-[5/4]'
+                      className={`relative w-full flex-1 overflow-hidden bg-[#0D0D10] ${
+                        isFeatured ? 'aspect-[16/9]' : 'min-h-[280px]'
                       }`}
                     >
                       {!failedImages[project.id] ? (
@@ -194,77 +165,19 @@ export function PortfolioGrid({ projects, onOpenProject }: PortfolioGridProps) {
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0D]/45 via-transparent to-transparent opacity-35 transition-opacity duration-300 group-hover:opacity-15" />
                     </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-6">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2 text-xs text-[#9C958B]">
-                          <span className="font-medium text-[#D2AF7F]">{project.category}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{project.location}</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono tabular-nums">{project.year}</span>
-                        </div>
-
-                        <div className="mt-2.5 flex items-start justify-between gap-4">
-                          <h3 className="font-display text-xl font-semibold tracking-tight text-[#F4F0E8] transition-colors duration-200 group-hover:text-[#D2AF7F]">
-                            {project.title}
-                          </h3>
-                          <ArrowUpRight
-                            className="mt-1 h-4 w-4 shrink-0 text-[#8E877D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D2AF7F]"
-                            aria-hidden="true"
-                          />
-                        </div>
-
-                        <p className="mt-1.5 font-serif text-base italic text-[#B4ADA2]">
-                          {project.subtitle}
-                        </p>
-                      </div>
-
-                      <div className="mt-5 flex items-center justify-between border-t border-[#F4F0E8]/10 pt-4 text-xs text-[#9C958B]">
-                        <span className="truncate pr-4">{project.renderEngine}</span>
-                        <span className="font-mono tabular-nums whitespace-nowrap shrink-0 text-[#F4F0E8]">
-                          {formatArea(project.areaSqm, 'sqm')}
-                        </span>
-                      </div>
+                    <div className="flex items-center justify-between gap-4 px-6 py-5">
+                      <h3 className="font-display text-lg font-semibold tracking-tight text-[#F4F0E8] transition-colors duration-200 group-hover:text-[#D2AF7F]">
+                        {project.title}
+                      </h3>
+                      <ArrowUpRight
+                        className="h-4 w-4 shrink-0 text-[#8E877D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D2AF7F]"
+                        aria-hidden="true"
+                      />
                     </div>
                   </button>
                 </motion.article>
               );
             })}
-          </div>
-        ) : (
-          /* Clean Architectural Index List View */
-          <div className="mt-10 divide-y divide-[#F4F0E8]/10 border-y border-[#F4F0E8]/12 bg-[#18181D]/60 px-2 sm:px-4">
-            {visibleProjects.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => onOpenProject(project)}
-                className="group grid w-full grid-cols-1 items-center gap-4 py-5 text-left transition-colors duration-200 hover:bg-[#1E1E25] md:grid-cols-12 md:px-3 focus-visible:outline-2 focus-visible:outline-[#D2AF7F]"
-              >
-                <div className="md:col-span-4">
-                  <p className="font-display text-lg font-medium text-[#F4F0E8] transition-colors group-hover:text-[#D2AF7F]">
-                    {project.title}
-                  </p>
-                  <p className="mt-0.5 font-serif text-sm italic text-[#9C958B]">
-                    {project.subtitle}
-                  </p>
-                </div>
-                <div className="text-xs text-[#B4ADA2] md:col-span-3">{project.location}</div>
-                <div className="text-xs font-medium text-[#D2AF7F] md:col-span-2">
-                  {project.category}
-                </div>
-                <div className="font-mono text-xs text-[#F4F0E8] tabular-nums md:col-span-2">
-                  {formatArea(project.areaSqm, 'sqm')}
-                </div>
-                <div className="flex items-center justify-end gap-2 font-mono text-xs text-[#9C958B] tabular-nums md:col-span-1">
-                  <span>{project.year}</span>
-                  <ArrowUpRight
-                    className="h-4 w-4 text-[#8E877D] group-hover:text-[#D2AF7F]"
-                    aria-hidden="true"
-                  />
-                </div>
-              </button>
-            ))}
           </div>
         )}
       </div>

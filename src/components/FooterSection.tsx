@@ -1,8 +1,9 @@
-import { Check, Instagram, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Check, Instagram, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { STUDIO_DESIGNER, STUDIO_TEAM } from '../data/projects';
 import { INQUIRY_TYPOLOGIES, validateInquiryForm, type InquiryFormInput } from '../utils/portfolio';
 import type { SubmittedInquiry } from './CommissionModal';
+import { StackedLines } from './MotionPrimitives';
 
 interface FooterSectionProps {
   submittedInquiries: SubmittedInquiry[];
@@ -46,23 +47,35 @@ export function FooterSection({ submittedInquiries, onSubmitSuccess }: FooterSec
   };
 
   return (
-    <footer id="contact" className="bg-[#131317] pt-16 pb-12">
+    <footer id="contact" className="bg-[#0B0B0D] pt-16 pb-12">
       <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Left Column: Direct Studio Contact Details */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <p className="text-xs tracking-[0.08em] text-[#D2AF7F]">
-                Contact {STUDIO_DESIGNER.company}
+                {STUDIO_DESIGNER.location}
               </p>
               <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight text-[#F4F0E8] sm:text-4xl [text-wrap:balance]">
-                Discuss an upcoming architectural commission.
+                <StackedLines
+                  inView
+                  lines={[`Contact ${STUDIO_DESIGNER.company}`]}
+                />
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[#B4ADA2]">
                 Connect with owner {STUDIO_DESIGNER.name} and the {STUDIO_DESIGNER.company} team in Mumbai to share CAD/BIM drawings, interior visualization scopes, or building render schedules. {STUDIO_DESIGNER.responseNote}.
               </p>
 
               <div className="mt-7 space-y-3 border-y border-[#F4F0E8]/12 py-6 text-sm">
+                <a
+                  href={STUDIO_DESIGNER.phoneUrl}
+                  className="flex items-center gap-3 text-[#F4F0E8] transition-colors hover:text-[#D2AF7F]"
+                >
+                  <Phone className="h-4 w-4 text-[#D2AF7F]" aria-hidden="true" />
+                  <span>
+                    Phone · <span className="font-mono tabular-nums">+91 {STUDIO_DESIGNER.phoneNumber}</span>
+                  </span>
+                </a>
                 <a
                   href={STUDIO_DESIGNER.whatsappUrl}
                   target="_blank"
@@ -152,7 +165,7 @@ export function FooterSection({ submittedInquiries, onSubmitSuccess }: FooterSec
                     type="text"
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                    placeholder="e.g. Studio Mehta"
+                    placeholder="Your name or architectural studio"
                     className="mt-1.5 w-full rounded-lg border border-[#F4F0E8]/15 bg-[#0B0B0D] px-3.5 py-2.5 text-sm text-[#F4F0E8] placeholder:text-[#7F7970] focus:border-[#C8A474] focus:bg-[#111115] focus:outline-none"
                   />
                   {errors.name && <p className="mt-1 text-xs text-rose-400">{errors.name}</p>}
@@ -281,13 +294,10 @@ export function FooterSection({ submittedInquiries, onSubmitSuccess }: FooterSec
           <p>© {new Date().getFullYear()} {STUDIO_DESIGNER.company} · {STUDIO_DESIGNER.location}. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-6">
             <a href="#projects" className="hover:text-[#F4F0E8]">
-              Works
+              Exterior
             </a>
             <a href="#interiors" className="hover:text-[#F4F0E8]">
               Interiors
-            </a>
-            <a href="#spotlight" className="hover:text-[#F4F0E8]">
-              Spotlight
             </a>
             <a href="#practice" className="hover:text-[#F4F0E8]">
               Team
